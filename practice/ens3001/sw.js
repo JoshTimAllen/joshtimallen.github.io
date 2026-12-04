@@ -1,6 +1,6 @@
 // Keeps the ENS3001 quiz working offline once it has been opened.
 // Network first, so updates show up when online; cached copy when offline.
-const CACHE = "ens3001-v1";
+const CACHE = "ens3001-v2";
 const FILES = ["./", "./index.html", "./lectures-1-5.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 
 self.addEventListener("install", (e) => {
