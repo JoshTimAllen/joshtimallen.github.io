@@ -29,8 +29,7 @@ const $ = id => document.getElementById(id);
     Slinger: ['Keeps the pressure on with guns, always on the move.', [0, 10, 55, 30, 20, 5, 30]],
     Vertex: ['Shapes cubes of Stars and decides when they fly.', [0, 35, 35, 55, 10, 5, 10]],
     Sniper: ['Takes the high ground and waits for one good shot.', [0, 70, 55, 15, 0, 0, 10]],
-    Trapper: ['A blade, a cape and walls. You choose where the fight happens.', [45, 0, 0, 30, 25, 25, 25]],
-    'All-rounder': ['Blade and gun together. Rare, because most people master one thing.', [25, 15, 25, 20, 20, 20, 25]]
+    'All-rounder': ['Not limited to one kind of weapon. Good at two roles, but not as good at the others.', [25, 15, 25, 20, 20, 20, 25]]
   };
   const statNames = ['Attack', 'Focus', 'Accuracy', 'Energy', 'Speed', 'Agility', 'Defence'];
   const presets = {
@@ -38,7 +37,6 @@ const $ = id => document.getElementById(id);
     Slinger: [['gun:gun', 'marble', 'vector', ''], ['gun:pistol', 'magnetar', 'shield', 'cape']],
     Vertex: [['gauntlet', 'marble', 'magnetar', 'vector'], ['gauntlet', 'nova', 'shield', 'spring']],
     Sniper: [['sniper:hawkeye', 'sniper:hawkeye', 'spring', ''], ['sniper:zapper', 'shield', 'cape', 'warp']],
-    Trapper: [['morphing', 'morphing', 'spring', 'warp'], ['escudo', 'cape', 'shield', '']],
     'All-rounder': [['crescendum', 'horizon', 'gun:gun', 'marble'], ['adamantine', 'gun:smg', 'marble', 'spring']]
   };
   const copy = s => s.map(a => a.slice());
@@ -53,11 +51,10 @@ const $ = id => document.getElementById(id);
 
   function roleOf() {
     const k = sets.flat().map(kind), has = x => k.includes(x);
-    const blade = has('blade'), gun = has('gun') || has('sniper') || has('gauntlet');
     if (!k.some(Boolean)) return '';
-    if (blade && gun) return 'All-rounder';
-    if (blade || !gun) return has('cape') && has('wall') ? 'Trapper' : 'Fighter';
-    return has('gauntlet') ? 'Vertex' : has('gun') ? 'Slinger' : 'Sniper';
+    // Weapons of two different roles, whichever they are, make an All-rounder.
+    const mine = [['blade', 'Fighter'], ['gun', 'Slinger'], ['gauntlet', 'Vertex'], ['sniper', 'Sniper']].filter(([w]) => has(w));
+    return mine.length > 1 ? 'All-rounder' : mine.length ? mine[0][1] : 'Fighter';
   }
   function notes() {
     for (const [i, side] of ['main', 'sub'].entries()) {
@@ -123,21 +120,21 @@ const $ = id => document.getElementById(id);
 
 /* ---------- Squads: uniform colours, roles and weapons from the game (SquadLooks.cs, BotCharacter.cs) ---------- */
 {
-  const F = 'Fighter', G = 'Slinger', V = 'Vertex', S = 'Sniper', T = 'Trapper', A = 'All-rounder';
+  const F = 'Fighter', G = 'Slinger', V = 'Vertex', S = 'Sniper', A = 'All-rounder';
   const squads = [
     ['Vanguard', '#5B4A3C', '#E8DEC4', 'Pressure without a break, close and from the middle.', ['Mara', F, 'crescendum'], ['Lumi', V, 'magnetar'], ['Dax', G, 'nova']],
-    ['Nightfall', '#23233A', '#9A8CFF', 'One hides, one shoots from far, one jumps in between.', ['Fenn', F, 'morphing'], ['Sable', T, 'morphing'], ['Kestrel', S, 'hawkeye']],
+    ['Nightfall', '#23233A', '#9A8CFF', 'One hides, one shoots from far, one jumps in between.', ['Fenn', F, 'morphing'], ['Sable', F, 'morphing'], ['Kestrel', S, 'hawkeye']],
     ['Longwatch', '#5D6440', '#D9D2A0', 'One runs in while two snipers cover them.', ['Haru', A, 'crescendum'], ['Wren', S, 'hawkeye'], ['Teo', S, 'shootingstar']],
     ['Redline', '#3A1418', '#FF5A3C', 'A brawl right in front, with cover from behind.', ['Juno', F, 'morphing'], ['Petra', G, 'smg'], ['Nadia', S, 'shootingstar']],
     ['Hailstorm', '#7E93A8', '#EAF6FF', 'Two rifles from two sides, and a blade for whoever is left.', ['Bram', F, 'crescendum'], ['Yara', G, 'gun'], ['Ilse', G, 'gun']],
-    ['Bulwark', '#6E6A64', '#FF9A3D', 'A bodyguard, a cube of Stars, and walls to shut the street.', ['Ryoka', F, 'crescendum'], ['Corvin', T, 'crescendum'], ['Osric', V, 'gauntlet']],
-    ['Switchback', '#1F6B66', '#F2E14C', 'Always moving, never where they were.', ['Aiko', A, 'morphing'], ['Nico', T, 'morphing'], ['Tamsin', V, 'magnetar']],
-    ['Glasshouse', '#C9CFC6', '#2FA77E', 'They take a place, wall it up, and let the others come.', ['Vera', T, 'crescendum'], ['Hugo', G, 'shotgun'], ['Silas', S, 'shootingstar']],
+    ['Bulwark', '#6E6A64', '#FF9A3D', 'A bodyguard, a cube of Stars, and walls to shut the street.', ['Ryoka', F, 'crescendum'], ['Corvin', F, 'crescendum'], ['Osric', V, 'gauntlet']],
+    ['Switchback', '#1F6B66', '#F2E14C', 'Always moving, never where they were.', ['Aiko', A, 'morphing'], ['Nico', F, 'morphing'], ['Tamsin', V, 'magnetar']],
+    ['Glasshouse', '#C9CFC6', '#2FA77E', 'They take a place, wall it up, and let the others come.', ['Vera', F, 'crescendum'], ['Hugo', G, 'shotgun'], ['Silas', S, 'shootingstar']],
     ['Barrage', '#A3542A', '#FFD27A', 'Everything explodes, from three sides.', ['Livia', V, 'gauntlet'], ['Roscoe', G, 'nova'], ['Inez', V, 'magnetar']],
     ['Quicksilver', '#8A8FA0', '#C79BFF', 'Three blades at once, over in a moment one way or the other.', ['Tobin', F, 'morphing'], ['Zadie', F, 'morphing'], ['Otis', F, 'crescendum']],
     ['Stillwater', '#1E2F55', '#9FE3E0', 'They wait, keep their distance, and make one long cut.', ['Ansel', F, 'crescendum'], ['Greta', F, 'crescendum'], ['Rune', S, 'zapper']],
-    ['Ghostlight', '#767C78', '#B9FFB0', 'Nobody has seen them until it is too late.', ['Marlow', T, 'crescendum'], ['Cleo', T, 'morphing'], ['Piper', T, 'morphing']],
-    ['Compass', '#B59A6A', '#6FC4FF', 'All of them can do everything, so they do what you can not.', ['Jonah', A, 'crescendum'], ['Maeve', A, 'morphing'], ['Bastian', A, 'morphing']]
+    ['Ghostlight', '#767C78', '#B9FFB0', 'Nobody has seen them until it is too late.', ['Marlow', F, 'crescendum'], ['Cleo', F, 'morphing'], ['Piper', F, 'morphing']],
+    ['Compass', '#B59A6A', '#6FC4FF', 'Three All-rounders, so each of them can change how they fight.', ['Jonah', A, 'crescendum'], ['Maeve', A, 'morphing'], ['Bastian', A, 'morphing']]
   ];
   const names = { crescendum: 'Crescendum', magnetar: 'Magnetar', nova: 'Nova', morphing: 'Morphing Blade', hawkeye: 'Hawkeye', shootingstar: 'Shooting Star', smg: 'Submachine Gun', gun: 'Pulse Rifle', gauntlet: 'Gauntlet', shotgun: 'Shotgun', zapper: 'Zapper' };
   const light = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
