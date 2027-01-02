@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project B</title>
+<meta name="description" content="A third-person squad fighter for PC in a city you can break apart. In development.">
+<link rel="canonical" href="https://joshtimallen.com/squads/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Project B">
+<meta property="og:description" content="A third-person squad fighter for PC in a city you can break apart. In development.">
+<meta property="og:url" content="https://joshtimallen.com/squads/">
+<meta property="og:image" content="https://joshtimallen.com/squads/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <a class="maker" href="../">Josh-Tim Allen</a>
+  <div class="scroll links">
+    <a href="#horizon">The cut</a><a href="#loadout">Loadout</a><a href="#city">The city</a><a href="#squads">Squads</a><a href="#rounds">Rounds</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="view"><img class="flat" src="img/roof.webp" width="2200" height="1238" alt=""><canvas id="street" role="img" aria-label="A fighter in gold leaps down a city street at dusk with a sword raised, between towers made of hundreds of loose pieces."></canvas></div>
+  <div class="copy">
+    <h1 class="logo">Project <b>B</b></h1>
+    <p class="lead">A third-person squad fighter in a city you can break apart. Pick eight weapons and tools, learn them properly, and outplay squads that learn how you fight.</p>
+    <div class="row">
+      <a class="btn main" href="#horizon">Try the sword cut</a>
+      <a class="btn" href="#loadout">Build a loadout</a>
+    </div>
+    <p class="status">In development for PC</p>
+  </div>
+  <p class="hint">Hit any building to break it</p>
+</header>
+
+<main>
+
+<section class="cut" id="horizon">
+  <div class="wrap head">
+    <h2>Let go on the flash</h2>
+    <p>Horizon stretches your sword down the whole street. Hold to draw the blade back and let go the moment it flashes. Too early is only a normal cut. Too late, and the reach shrinks with every moment.</p>
+  </div>
+  <div class="view stage"><img class="flat" src="img/crossing.webp" width="1100" height="619" loading="lazy" alt=""><canvas id="stage" role="img" aria-label="A street at dusk. Your fighter stands in front with a sword, five rivals stand 6, 15, 24, 33 and 40 metres down the road."></canvas></div>
+  <div class="wrap"><div class="controls slab">
+    <button id="hold" class="btn main big" type="button">Hold to draw</button>
+    <div class="result">
+      <p id="verdict" aria-live="polite">Hold the button<span class="keys"> or the R key</span>, and let go on the flash.</p>
+      <div class="strip" aria-hidden="true"><i class="win"></i><i id="tick"></i></div>
+      <div class="scale" aria-hidden="true"><span>Press</span><span class="f">Flash at 0.62 s</span><span class="e">1.4 s</span></div>
+    </div>
+    <fieldset class="seg">
+      <legend>Points on Horizon</legend>
+      <button type="button" id="p0" aria-pressed="false">None, 18 m</button><button type="button" id="p10" aria-pressed="true">Ten, 42 m</button>
+    </fieldset>
+  </div></div>
+</section>
+
+<section class="load" id="loadout">
+  <div class="wrap">
+    <div class="head">
+      <h2>Eight slots decide who you are</h2>
+      <p>Four for the main hand, four for the sub hand, and both hands fight at once. Nobody picks a class. The game looks at what you carry and names your role from it, and it does the same here.</p>
+    </div>
+    <div class="builder">
+      <img class="maeve" src="img/maeve.webp" width="561" height="717" loading="lazy" alt="A fighter in gold with a short blade in one hand and a shield of light in the other.">
+      <div class="role slab">
+        <p class="small" id="youAre">You are a</p>
+        <p class="name" id="role">Fighter</p>
+        <p id="roleText"></p>
+        <div id="stats"></div>
+        <p class="small">How the game spreads the first 150 of your 300 stat points for this role. The other 150 are yours to place.</p>
+      </div>
+      <div class="bench slab">
+        <div class="presets scroll" id="presets" role="group" aria-label="Example loadouts"></div>
+        <div class="sets" id="sets"></div>
+        <div class="tiles" id="tiles"></div>
+        <div class="info">
+          <img id="big" src="icons/crescendum.webp" width="160" height="160" alt="">
+          <div class="infotext"><div class="infohead"><h3 id="itemName"></h3><div id="types"></div></div>
+          <p id="itemText"></p>
+          <p id="note" aria-live="polite"></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="city" id="city">
+  <div class="wrap head">
+    <h2>One city, five kilometres across</h2>
+    <p>Towers and crossings in the middle, then suburbs, a campus, farms, forest, a lake and hills with a view back over all of it. You can walk into the houses and go upstairs.</p>
+  </div>
+  <div class="pano"><img src="img/city.webp" width="1600" height="900" loading="lazy" alt="The city from high up at dusk: blocks of coloured low-poly buildings run to hazy hills under an orange horizon."></div>
+  <div class="wrap">
+    <dl class="figures slab">
+      <div><dt>5 × 5 km</dt><dd>of streets, fields and hills, joined without a loading screen</dd></div>
+      <div><dt>About 8,400</dt><dd>buildings that break, from farmhouses to towers</dd></div>
+      <div><dt>7 of 25</dt><dd>areas are town. The rest is open country</dd></div>
+    </dl>
+  </div>
+  <div class="places">
+    <div class="rail" id="rail" tabindex="0" aria-label="Places in the city"></div>
+    <div class="wrap arrows"><button type="button" id="prev" aria-label="Previous places">&#8592;</button><button type="button" id="next" aria-label="More places">&#8594;</button></div>
+  </div>
+</section>
+
+<section class="break" id="break">
+  <div class="view wallview"><img class="flat" src="img/blast.webp" width="1460" height="637" loading="lazy" alt=""><canvas id="wall" role="img" aria-label="A three-storey brick building made of loose pieces. Each hit knocks a hole in it."></canvas></div>
+  <div class="text slab">
+    <h2>Cover only lasts so long</h2>
+    <p>Shoot through a wall, cut a door where there was none, or take out the ground floor and let the rest come down. Every player sees the same hole in the same place.</p>
+    <div class="row live"><button class="btn main" id="shoot" type="button">Shoot the ground floor</button><p id="wallSay" aria-live="polite">Or hit the building wherever you like.</p></div>
+    <ul>
+      <li><b>Buildings</b> come apart piece by piece. Breaker District alone is made of about 26,000 pieces.</li>
+      <li><b>Cars</b> lose their glass and wheels, dent, burn and explode.</li>
+      <li><b>Escudo</b> puts cover back: a thick wall out of the ground, tougher than any building.</li>
+    </ul>
+  </div>
+  <figure class="photo blast" data-depth=".04"><img src="img/blast.webp" width="1460" height="637" loading="lazy" alt="An explosion on a street corner throws bricks out of a building and leaves its upper floor hanging over a cracked pillar."></figure>
+</section>
+
+<section class="squads" id="squads">
+  <div class="wrap intro">
+    <div>
+      <h2>Thirteen squads, and they learn</h2>
+      <p>Thirty-nine fighters, each with a name, a weapon and a temper. They play by your rules: they know only what they can see, hear or pick up on radar, and their reactions stay human.</p>
+      <p>What they learn is how to fight: when to strike, when to leave, and how you like to play. Each of them learns on their own, from their own fights.</p>
+    </div>
+    <figure class="team"><div class="photo"><img src="img/compass.webp" width="1600" height="900" loading="lazy" alt="Three fighters in gold with swords and light shields surround a rival on a city street."></div><img class="bastian" src="img/bastian.webp" width="656" height="769" loading="lazy" alt="A bearded fighter in gold, sword low and shield of light ready." data-depth="-.05"><figcaption>Squad Compass, in gold</figcaption></figure>
+  </div>
+  <ul class="flags" id="flags"></ul>
+</section>
+
+<section class="rounds" id="rounds">
+  <div class="wrap two">
+    <div class="mapbox">
+      <canvas id="zone" role="img" aria-label="A model of the five kilometre map in 25 square areas. A circle of light shrinks from 2,400 to 1,100 to 400 metres, and everything outside it turns red."></canvas>
+      <p class="circles"><span>2,400 m</span><span>1,100 m</span><span>400 m wide</span></p>
+      <p class="small">Circles to scale, town areas where they are in the game, buildings enlarged. This is one example: the last circle can end anywhere on the map.</p>
+    </div>
+    <div>
+      <h2>A round in Big City</h2>
+      <ol class="steps">
+        <li><b>Start</b><span>Three squads of three, about 300 m apart. Every radar is dark, so you move, hide or listen.</span></li>
+        <li><b>1:30</b><span>Radars come on and the Dead Zone starts to close. Outside the circle you lose health every second.</span></li>
+        <li><b>Later</b><span>The circle shrinks to 400 m and stops. It never closes completely, but it drifts, so nobody sits still.</span></li>
+        <li><b>End</b><span>One squad is left and takes the round. Nobody dies: a beaten fighter bails out in a flash of light.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="modes">
+  <div class="stack"><figure class="photo one" data-depth=".05"><img src="img/roof.webp" width="2200" height="1238" loading="lazy" alt="On a rooftop, a fighter in gold leaps at a rival in red with a sword raised overhead."></figure><figure class="photo two2" data-depth="-.04"><img src="img/bailout.webp" width="1600" height="900" loading="lazy" alt="A fighter struck by a sword turns completely white with light, about to bail out."></figure></div>
+  <div class="text">
+    <h2>Three ways to play</h2>
+    <dl>
+      <dt>Squad Battle</dt><dd>Two or three squads of one to six fighters. Duel one on one, or fill every place. Computer fighters fill the empty places.</dd>
+      <dt>City Defence</dt><dd>Five waves of drones shoot their way to the core of the city. Clear a wave and everyone who bailed out comes back.</dd>
+      <dt>Breaking Test</dt><dd>Open ground with walls, crates and cars, for trying out everything you can carry.</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<section class="end">
+  <img class="shot" src="img/hero.webp" width="2200" height="1238" loading="lazy" alt="A fighter in gold with a sword and a shield of light cuts down a rival in white on a city street, and the arc of the cut still hangs in the air.">
+  <div class="panel slab">
+    <h2>Still being built</h2>
+    <p>Project B is in development for PC and planned for Steam. There is no release date yet.</p>
+    <div class="row"><a class="btn main" href="#horizon">Practise the cut</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="logo small-logo">Project <b>B</b></p>
+    <p>A game by Josh-Tim Allen. Project B is a working title. The pictures are from the game in development. The live 3D scenes were made for this page, in the style of the game.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="cut.js" defer></script>
+<script src="world.js" defer></script>
+<script src="page.js" defer></script>
+</body>
+</html>
